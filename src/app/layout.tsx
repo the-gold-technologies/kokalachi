@@ -26,7 +26,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { CookieConsent } from "@/components/analytics/CookieConsent";
 import { SiteAnalytics } from "@/components/analytics/SiteAnalytics";
-import { CustomScripts } from "@/components/analytics/CustomScripts";
+import { CustomBodyCode, CustomHeadCode } from "@/components/analytics/CustomScripts";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getBlogPosts, getNavLabels, getSiteConfig, getTrips, getTripsPages } from "@/lib/content";
 import { toTripsMenu } from "@/data/tripPages";
@@ -81,6 +81,10 @@ export default async function RootLayout({
       lang="en"
       className="site-fonts h-full antialiased scroll-smooth"
     >
+      <head>
+        {/* Custom Header Scripts from CMS → SEO → Global */}
+        <CustomHeadCode html={site.customHeaderScripts} />
+      </head>
       <body className="min-h-full flex flex-col">
         <Navbar
           trips={trips}
@@ -98,7 +102,8 @@ export default async function RootLayout({
         {/* Site-wide SEO & tracking from CMS → SEO → Global */}
         <JsonLd schema={site.schema} />
         <SiteAnalytics gaId={site.googleAnalyticsId} gtmId={site.gtmId} />
-        <CustomScripts head={site.customHeaderScripts} footer={site.customFooterScripts} />
+        {/* Custom Footer Scripts, last in <body> */}
+        <CustomBodyCode html={site.customFooterScripts} />
       </body>
     </html>
   );
