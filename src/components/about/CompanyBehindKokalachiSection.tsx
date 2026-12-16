@@ -33,8 +33,10 @@ export function CompanyBehindKokalachiSection({
     <section id="company-behind-kokalachi" className="py-16 bg-white relative overflow-hidden">
       <div className="site-container relative z-10 space-y-12">
         {/* Company introduction */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16">
-          <div className="lg:col-span-5 space-y-5">
+        {/* DOM order (heading → story → closing line) is the mobile reading order; on desktop
+            the closing line moves under the heading, beside the story. */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-16 gap-y-8 lg:gap-y-6">
+          <div className="lg:col-span-5 lg:row-start-1 space-y-5">
             <span className="text-[11px] font-black uppercase tracking-[0.2em] text-[#D35400] font-montserrat block">
               {content.tagline}
             </span>
@@ -47,16 +49,17 @@ export function CompanyBehindKokalachiSection({
                 </div>
               </span>
             </h2>
-            <p className="border-l-2 border-[#D35400] pl-4 text-lg font-serif font-medium text-[#C85A24] leading-snug">
-              {content.closingLine}
-            </p>
           </div>
 
-          <div className="lg:col-span-7 space-y-4 text-[#0E5A60]/85 text-base leading-relaxed lg:pt-8">
+          <div className="lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:row-span-2 space-y-4 text-[#0E5A60]/85 text-base leading-relaxed lg:pt-8">
             {paragraphs.map((paragraph, i) => (
               <p key={i}>{paragraph}</p>
             ))}
           </div>
+
+          <p className="lg:col-span-5 lg:row-start-2 self-start border-l-2 border-[#D35400] pl-4 text-lg font-serif font-medium text-[#C85A24] leading-snug">
+            {content.closingLine}
+          </p>
         </div>
 
         {/* Services */}
