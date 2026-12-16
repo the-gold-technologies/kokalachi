@@ -97,6 +97,9 @@ export function ContactView({
               <h3 className="text-xl font-serif font-bold text-[#0E5A60] mb-6">
                 {sidebar.officeTitle}
               </h3>
+              {sidebar.operatorNote && (
+                <p className="text-sm text-slate-600 leading-relaxed mb-6">{sidebar.operatorNote}</p>
+              )}
               <div className="flex gap-4">
                 <div className="w-10 h-10 rounded-full bg-[#D96C2C]/10 flex items-center justify-center shrink-0">
                   <MapPin size={20} className="text-[#D96C2C]" />

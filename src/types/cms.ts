@@ -216,6 +216,19 @@ export interface MeetFounderContent extends Heading {
   closingNote: string;
 }
 
+// "The company behind Kokalachi": who operates the brand, plus the wider travel services
+export interface CompanyBehindKokalachiContent extends Heading {
+  tagline: string;
+  story: string; // paragraphs separated by a blank line
+  closingLine: string;
+  servicesTitle: string;
+  servicesIntro: string;
+  services: { title: string; desc: string }[];
+  ctaText: string;
+  buttonText: string;
+  buttonLink: string;
+}
+
 export interface ExploreJourneysContent extends Heading {
   tagline: string;
   description: string;
@@ -240,6 +253,7 @@ export interface AboutSections {
   WhyWeStartedSection: WhyWeStartedContent;
   WhatWeBelieveSection: WhatWeBelieveContent;
   MeetFounderSection: MeetFounderContent;
+  CompanyBehindKokalachiSection?: CompanyBehindKokalachiContent; // hidden until saved in the CMS
   ExploreJourneysSection: ExploreJourneysContent;
   JoinTribeSection: JoinTribeContent;
 }
@@ -292,6 +306,7 @@ export interface ContactSections {
     trust3Title: string;
     trust3Desc: string;
     officeTitle?: string;
+    operatorNote?: string; // who operates the brand, shown above the company name
     officeCompanyName?: string;
     officeAddress?: string;
   };
@@ -419,6 +434,7 @@ export interface SiteConfig {
     footerLogo?: string;
     whatsapp?: string;
     copyrightText?: string;
+    brandLine?: string; // e.g. "Kokalachi is a brand of THE TRAVEL CHAPTER LLP."
     newsletterTitle?: string;
     newsletterDescription?: string;
     newsletterButtonText?: string;

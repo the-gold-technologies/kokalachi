@@ -76,6 +76,11 @@ export function Footer({ site, tripsMenu }: FooterProps) {
             <p className="text-white/80 text-xs sm:text-sm leading-relaxed max-w-sm font-sans">
               {site.siteDescription}
             </p>
+            {site.socialLinks?.brandLine && (
+              <p className="-mt-2 text-[11px] sm:text-xs text-white/55 font-sans">
+                {site.socialLinks.brandLine}
+              </p>
+            )}
 
             <div className="space-y-2.5 pt-1 text-xs sm:text-sm text-white/80 font-sans">
               {site.address && (

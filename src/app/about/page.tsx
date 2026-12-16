@@ -3,6 +3,7 @@ import { AboutHeroSection } from "@/components/about/AboutHeroSection";
 import { WhyWeStartedSection } from "@/components/about/WhyWeStartedSection";
 import { WhatWeBelieveSection } from "@/components/about/WhatWeBelieveSection";
 import { MeetFounderSection } from "@/components/about/MeetFounderSection";
+import { CompanyBehindKokalachiSection } from "@/components/about/CompanyBehindKokalachiSection";
 import { JoinTribeSection } from "@/components/about/JoinTribeSection";
 import { UpcomingJourneysStrip } from "@/components/UpcomingJourneysStrip";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -31,6 +32,9 @@ export default async function AboutPage() {
 
         {/* Step 4: Meet the Founder */}
         <MeetFounderSection content={sections.MeetFounderSection} />
+
+        {/* Step 4b: The company behind Kokalachi, and the wider travel services */}
+        <CompanyBehindKokalachiSection content={sections.CompanyBehindKokalachiSection} />
 
         {/* Step 5: Upcoming Journeys, placed before the CTA */}
         <UpcomingJourneysStrip trips={trips} content={await getUpcomingJourneysStrip()} page="about" inline />
